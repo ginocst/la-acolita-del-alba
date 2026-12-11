@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/enemigos/goblin_niebla.gd" id="1_goblin_niebla"]
+[ext_resource type="SpriteFrames" path="res://recursos/animaciones/goblin_niebla.tres" id="2_goblin_niebla"]
+[ext_resource type="Shader" path="res://recursos/shaders/parpadeo_blanco.gdshader" id="3_parpadeo_blanco"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_parpadeo"]
+resource_local_to_scene = true
+shader = ExtResource("3_parpadeo_blanco")
+shader_parameter/intensidad = 0.0
+shader_parameter/color_parpadeo = Color(1, 1, 1, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuerpo"]
+size = Vector2(10, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_area"]
+size = Vector2(12, 12)
+
+[node name="GoblinNiebla" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_goblin_niebla")
+vida_maxima = 2
+chispas_al_morir = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_parpadeo")
+sprite_frames = ExtResource("2_goblin_niebla")
+animation = &"caminar"
+autoplay = "caminar"
+offset = Vector2(0, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_cuerpo")
+
+[node name="Cuerpo" type="Area2D" parent="."]
+collision_layer = 20
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cuerpo"]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_area")
+
+[node name="SensorBorde" type="RayCast2D" parent="."]
+position = Vector2(-7, -2)
+target_position = Vector2(0, 8)
+collision_mask = 1

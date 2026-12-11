@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/pantalla_fin_demo.gd" id="1_pantalla_fin_demo"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/cielo.png" id="2_cielo"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_lejanos.png" id="3_arboles_lejanos"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_medios.png" id="4_arboles_medios"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_cercanos.png" id="5_arboles_cercanos"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/suelo_menu.png" id="6_suelo_menu"]
+[ext_resource type="Script" path="res://scripts/interfaz/menu_vertical.gd" id="7_menu_vertical"]
+
+[node name="PantallaFinDemo" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pantalla_fin_demo")
+
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Cielo" type="Sprite2D" parent="Fondo"]
+texture = ExtResource("2_cielo")
+centered = false
+
+[node name="ArbolesLejanos" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("3_arboles_lejanos")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="ArbolesMedios" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("4_arboles_medios")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="ArbolesCercanos" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("5_arboles_cercanos")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="Suelo" type="Sprite2D" parent="Fondo"]
+position = Vector2(0, 176)
+texture = ExtResource("6_suelo_menu")
+centered = false
+
+[node name="Velo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.047, 0.118, 0.55)
+
+[node name="Titulo" type="Label" parent="."]
+text = "NIVEL COMPLETADO"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 46.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Resumen" type="VBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 82.0
+offset_bottom = 108.0
+grow_horizontal = 2
+theme_override_constants/separation = 3
+
+[node name="Chispas" type="Label" parent="Resumen"]
+text = "CHISPAS"
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Caidas" type="Label" parent="Resumen"]
+text = "CAIDAS"
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Continuara" type="Label" parent="."]
+text = "CONTINUARÁ..."
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 122.0
+offset_bottom = 133.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+offset_left = 88.0
+offset_top = 156.0
+offset_right = 198.0
+offset_bottom = 184.0
+theme_override_constants/separation = 3
+script = ExtResource("7_menu_vertical")
+
+[node name="VolverAJugar" type="Button" parent="Menu"]
+layout_mode = 2
+text = "JUGAR DE NUEVO"
+alignment = 0
+
+[node name="MenuPrincipal" type="Button" parent="Menu"]
+layout_mode = 2
+text = "MENÚ PRINCIPAL"
+alignment = 0

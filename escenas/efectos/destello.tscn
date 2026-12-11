@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/efectos/destello_luz.gd" id="1_destello_luz"]
+[ext_resource type="SpriteFrames" path="res://recursos/animaciones/destello.tres" id="2_destello"]
+[ext_resource type="Texture2D" path="res://assets/sprites/efectos/luz_radial.png" id="3_luz_radial"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sin_sombra"]
+light_mode = 1
+
+[node name="Destello" type="Node2D"]
+z_index = 5
+script = ExtResource("1_destello_luz")
+
+[node name="Luz" type="PointLight2D" parent="."]
+color = Color(1, 0.92, 0.7, 1)
+energy = 1.8
+texture = ExtResource("3_luz_radial")
+texture_scale = 0.6
+
+[node name="Anillo" type="AnimatedSprite2D" parent="."]
+material = SubResource("CanvasItemMaterial_sin_sombra")
+sprite_frames = ExtResource("2_destello")
+animation = &"efecto"

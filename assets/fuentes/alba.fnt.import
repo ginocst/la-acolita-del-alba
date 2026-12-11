@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bvkxegb6bj4f6"
+path="res://.godot/imported/alba.fnt-52be4fc8a5f2a067a46b817ab503c428.fontdata"
+
+[deps]
+
+source_file="res://assets/fuentes/alba.fnt"
+dest_files=["res://.godot/imported/alba.fnt-52be4fc8a5f2a067a46b817ab503c428.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

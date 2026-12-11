@@ -1,0 +1,139 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/pantalla_titulo.gd" id="1_pantalla_titulo"]
+[ext_resource type="SpriteFrames" path="res://recursos/animaciones/slania.tres" id="2_slania"]
+[ext_resource type="Texture2D" path="res://assets/sprites/personajes/fulgor.png" id="3_fulgor"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/cielo.png" id="4_cielo"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_lejanos.png" id="5_arboles_lejanos"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_medios.png" id="6_arboles_medios"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/arboles_cercanos.png" id="7_arboles_cercanos"]
+[ext_resource type="Texture2D" path="res://assets/fondos/bosque_plata_umbria/suelo_menu.png" id="8_suelo_menu"]
+[ext_resource type="Script" path="res://scripts/interfaz/menu_vertical.gd" id="9_menu_vertical"]
+[ext_resource type="PackedScene" path="res://escenas/interfaz/panel_controles.tscn" id="10_panel_controles"]
+
+[node name="PantallaTitulo" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pantalla_titulo")
+
+[node name="Fondo" type="Node2D" parent="."]
+
+[node name="Cielo" type="Sprite2D" parent="Fondo"]
+texture = ExtResource("4_cielo")
+centered = false
+
+[node name="ArbolesLejanos" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("5_arboles_lejanos")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="ArbolesMedios" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("6_arboles_medios")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="ArbolesCercanos" type="Sprite2D" parent="Fondo"]
+texture_repeat = 2
+texture = ExtResource("7_arboles_cercanos")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 224)
+
+[node name="Suelo" type="Sprite2D" parent="Fondo"]
+position = Vector2(0, 176)
+texture = ExtResource("8_suelo_menu")
+centered = false
+
+[node name="Slania" type="AnimatedSprite2D" parent="."]
+position = Vector2(46, 160)
+sprite_frames = ExtResource("2_slania")
+animation = &"reposo"
+autoplay = "reposo"
+
+[node name="Fulgor" type="Sprite2D" parent="."]
+position = Vector2(28, 138)
+texture = ExtResource("3_fulgor")
+
+[node name="Titulo" type="Label" parent="."]
+text = "LA ACÓLITA"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 28.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Titulo2" type="Label" parent="."]
+text = "DEL ALBA"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 52.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="."]
+text = "DEMO: BOSQUE PLATA UMBRÍA"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 82.0
+offset_bottom = 93.0
+grow_horizontal = 2
+horizontal_alignment = 1
+
+[node name="Menu" type="VBoxContainer" parent="."]
+offset_left = 100.0
+offset_top = 112.0
+offset_right = 210.0
+offset_bottom = 154.0
+theme_override_constants/separation = 3
+script = ExtResource("9_menu_vertical")
+
+[node name="Jugar" type="Button" parent="Menu"]
+layout_mode = 2
+text = "JUGAR"
+alignment = 0
+
+[node name="Controles" type="Button" parent="Menu"]
+layout_mode = 2
+text = "CONTROLES"
+alignment = 0
+
+[node name="Salir" type="Button" parent="Menu"]
+layout_mode = 2
+text = "SALIR"
+alignment = 0
+
+[node name="Version" type="Label" parent="."]
+text = "V0.2"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 208.0
+offset_bottom = 219.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
+offset_left = 224.0
+
+[node name="PanelControles" parent="." instance=ExtResource("10_panel_controles")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = -82.0
+offset_right = 118.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/efectos/efecto_temporal.gd" id="1_efecto_temporal"]
+[ext_resource type="SpriteFrames" path="res://recursos/animaciones/humo.tres" id="2_humo"]
+
+[node name="Humo" type="AnimatedSprite2D"]
+z_index = 5
+sprite_frames = ExtResource("2_humo")
+animation = &"efecto"
+script = ExtResource("1_efecto_temporal")

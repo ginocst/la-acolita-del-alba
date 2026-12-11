@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/plataforma_oculta.gd" id="1_plataforma_oculta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/objetos/rama_oculta.png" id="2_rama_oculta"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rama"]
+size = Vector2(48, 6)
+
+[node name="PlataformaOculta" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_plataforma_oculta")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rama_oculta")
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(24, 3)
+shape = SubResource("RectangleShape2D_rama")
+one_way_collision = true
+disabled = true

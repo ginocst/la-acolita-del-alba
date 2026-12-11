@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interfaz/barra_aceite_marco.png" id="2_barra_aceite_marco"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interfaz/barra_aceite_relleno.png" id="3_barra_aceite_relleno"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interfaz/icono_vidas.png" id="4_icono_vidas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interfaz/icono_chispa.png" id="5_icono_chispa"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="Corazones" type="HBoxContainer" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 52.0
+offset_bottom = 15.0
+theme_override_constants/separation = 2
+
+[node name="BarraAceite" type="TextureRect" parent="."]
+offset_left = 8.0
+offset_top = 18.0
+offset_right = 56.0
+offset_bottom = 24.0
+texture = ExtResource("2_barra_aceite_marco")
+
+[node name="Relleno" type="TextureRect" parent="BarraAceite"]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 47.0
+offset_bottom = 5.0
+texture = ExtResource("3_barra_aceite_relleno")
+expand_mode = 1
+
+[node name="Vidas" type="HBoxContainer" parent="."]
+offset_left = 216.0
+offset_top = 5.0
+offset_right = 250.0
+offset_bottom = 17.0
+theme_override_constants/separation = 2
+
+[node name="Icono" type="TextureRect" parent="Vidas"]
+layout_mode = 2
+texture = ExtResource("4_icono_vidas")
+stretch_mode = 3
+
+[node name="Texto" type="Label" parent="Vidas"]
+layout_mode = 2
+text = "x3"
+
+[node name="Chispas" type="HBoxContainer" parent="."]
+offset_left = 206.0
+offset_top = 19.0
+offset_right = 252.0
+offset_bottom = 30.0
+theme_override_constants/separation = 2
+
+[node name="Icono" type="TextureRect" parent="Chispas"]
+layout_mode = 2
+texture = ExtResource("5_icono_chispa")
+stretch_mode = 3
+
+[node name="Texto" type="Label" parent="Chispas"]
+layout_mode = 2
+text = "0/0"

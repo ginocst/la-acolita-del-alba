@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/efectos/texto_flotante.gd" id="1_texto_flotante"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sin_sombra"]
+light_mode = 1
+
+[node name="TextoFlotante" type="Label"]
+z_index = 20
+material = SubResource("CanvasItemMaterial_sin_sombra")
+offset_right = 40.0
+offset_bottom = 11.0
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+text = "TEXTO"
+script = ExtResource("1_texto_flotante")

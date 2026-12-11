@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/objetos/frasco_aceite.gd" id="1_frasco_aceite"]
+[ext_resource type="SpriteFrames" path="res://recursos/animaciones/frasco_aceite.tres" id="2_frasco_aceite"]
+[ext_resource type="Texture2D" path="res://assets/sprites/efectos/luz_radial.png" id="3_luz_radial"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sin_sombra"]
+light_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frasco"]
+size = Vector2(10, 12)
+
+[node name="FrascoAceite" type="Area2D"]
+collision_layer = 32
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_frasco_aceite")
+
+[node name="Luz" type="PointLight2D" parent="."]
+texture = ExtResource("3_luz_radial")
+color = Color(1, 0.85, 0.4, 1)
+energy = 0.5
+texture_scale = 0.4
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -6)
+material = SubResource("CanvasItemMaterial_sin_sombra")
+sprite_frames = ExtResource("2_frasco_aceite")
+animation = &"brillar"
+autoplay = "brillar"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -6)
+shape = SubResource("RectangleShape2D_frasco")

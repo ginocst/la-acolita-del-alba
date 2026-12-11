@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interfaz/panel_controles.gd" id="1_panel_controles"]
+
+[node name="PanelControles" type="PanelContainer"]
+offset_right = 236.0
+offset_bottom = 164.0
+script = ExtResource("1_panel_controles")
+
+[node name="Lista" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Titulo" type="Label" parent="Lista"]
+text = "CONTROLES"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.988, 0.808, 0.263, 1)
+horizontal_alignment = 1
+
+[node name="Linea0" type="Label" parent="Lista"]
+text = "MOVER: FLECHAS IZQUIERDA/DERECHA"
+layout_mode = 2
+
+[node name="Linea1" type="Label" parent="Lista"]
+text = "SALTAR: ESPACIO"
+layout_mode = 2
+
+[node name="Linea2" type="Label" parent="Lista"]
+text = "(MANTENER PARA SALTAR MÁS)"
+layout_mode = 2
+
+[node name="Linea3" type="Label" parent="Lista"]
+text = "ATACAR CON EL BASTÓN: S"
+layout_mode = 2
+
+[node name="Linea4" type="Label" parent="Lista"]
+text = "DESTELLO DE LUZ: D (ACEITE)"
+layout_mode = 2
+
+[node name="Linea5" type="Label" parent="Lista"]
+text = "PAUSA: ESC"
+layout_mode = 2
+
+[node name="Linea6" type="Label" parent="Lista"]
+text = "MANDO: A SALTA, X ATACA,"
+layout_mode = 2
+
+[node name="Linea7" type="Label" parent="Lista"]
+text = "B DESTELLO, START PAUSA"
+layout_mode = 2
+
+[node name="Volver" type="Label" parent="Lista"]
+text = "ESC PARA VOLVER"
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
+horizontal_alignment = 1
