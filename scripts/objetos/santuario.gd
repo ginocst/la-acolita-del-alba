@@ -1,6 +1,5 @@
 extends Area2D
-## Santuario del Ancestro: meta de la demo. Al llegar, termina el nivel.
-## (En el juego completo, aquí comienza el combate contra Ancestro Corteza Negra.)
+## Santuario: meta de cada nivel. Al llegar, termina el nivel y aparece el resumen.
 
 var _activado: bool = false
 

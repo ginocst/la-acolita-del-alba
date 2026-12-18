@@ -40,6 +40,6 @@ func _mover_cursor(boton: Button) -> void:
 func _botones() -> Array[Button]:
 	var lista: Array[Button] = []
 	for hijo in get_children():
-		if hijo is Button:
+		if hijo is Button and hijo.visible:
 			lista.append(hijo)
 	return lista

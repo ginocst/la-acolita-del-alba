@@ -1,5 +1,5 @@
 extends Control
-## Sin vidas: reintentar el nivel desde el principio o volver al menú.
+## Sin vidas: reintentar el nivel actual desde el principio (con todas las vidas) o volver al menú.
 
 @onready var menu: MenuVertical = $Menu
 
@@ -13,5 +13,7 @@ func _ready() -> void:
 
 
 func _reintentar() -> void:
-	EstadoJuego.nueva_partida()
-	Transicion.cambiar_escena(EstadoJuego.ESCENA_NIVEL)
+	if Transicion.ocupado:
+		return
+	EstadoJuego.nueva_partida(EstadoJuego.nivel_actual)
+	Transicion.cambiar_escena(EstadoJuego.ruta_nivel_actual())

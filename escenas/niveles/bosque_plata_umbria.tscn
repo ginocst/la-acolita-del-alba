@@ -36,6 +36,7 @@ normal = Vector2(-1, 0)
 [node name="BosquePlataUmbria" type="Node2D"]
 script = ExtResource("1_nivel")
 chispas_totales = 41
+titulo = "1-1  CLARO DEL BOSQUE"
 
 [node name="Ambiente" type="CanvasModulate" parent="."]
 color = Color(0.58, 0.62, 0.82, 1)

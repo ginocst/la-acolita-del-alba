@@ -56,6 +56,16 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.035, 0.047, 0.118, 0.55)
 
+[node name="Nivel" type="Label" parent="."]
+text = "NIVEL"
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 41.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
+horizontal_alignment = 1
+
 [node name="Titulo" type="Label" parent="."]
 text = "NIVEL COMPLETADO"
 anchors_preset = 10
@@ -97,15 +107,20 @@ horizontal_alignment = 1
 
 [node name="Menu" type="VBoxContainer" parent="."]
 offset_left = 88.0
-offset_top = 156.0
+offset_top = 146.0
 offset_right = 198.0
-offset_bottom = 184.0
+offset_bottom = 188.0
 theme_override_constants/separation = 3
 script = ExtResource("7_menu_vertical")
 
+[node name="Siguiente" type="Button" parent="Menu"]
+layout_mode = 2
+text = "SIGUIENTE NIVEL"
+alignment = 0
+
 [node name="VolverAJugar" type="Button" parent="Menu"]
 layout_mode = 2
-text = "JUGAR DE NUEVO"
+text = "REPETIR NIVEL"
 alignment = 0
 
 [node name="MenuPrincipal" type="Button" parent="Menu"]

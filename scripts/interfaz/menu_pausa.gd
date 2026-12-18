@@ -50,8 +50,7 @@ func _al_cerrar_controles() -> void:
 
 
 func _reiniciar() -> void:
-	EstadoJuego.nueva_partida()
-	Transicion.cambiar_escena(EstadoJuego.ESCENA_NIVEL)
+	EstadoJuego.ir_a_nivel(EstadoJuego.nivel_actual)
 
 
 func _ir_al_menu() -> void:

@@ -1,9 +1,10 @@
 extends Control
-## Pantalla de título: Jugar, Controles y Salir.
+## Pantalla de título: Jugar, Elegir nivel, Controles y Salir.
 
 var _desplazamiento: float = 0.0
 
 @onready var menu: MenuVertical = $Menu
+@onready var menu_niveles: MenuVertical = $MenuNiveles
 @onready var panel_controles: PanelContainer = $PanelControles
 @onready var fondo_lejano: Sprite2D = $Fondo/ArbolesLejanos
 @onready var fondo_medio: Sprite2D = $Fondo/ArbolesMedios
@@ -12,11 +13,22 @@ var _desplazamiento: float = 0.0
 
 func _ready() -> void:
 	Musica.reproducir("bosque")
-	$Menu/Jugar.pressed.connect(_jugar)
+	$Menu/Jugar.pressed.connect(_jugar.bind(0))
+	$Menu/ElegirNivel.pressed.connect(_mostrar_niveles.bind(true))
 	$Menu/Controles.pressed.connect(_mostrar_controles)
 	$Menu/Salir.pressed.connect(get_tree().quit)
+	$MenuNiveles/Nivel1.pressed.connect(_jugar.bind(0))
+	$MenuNiveles/Nivel2.pressed.connect(_jugar.bind(1))
+	$MenuNiveles/Volver.pressed.connect(_mostrar_niveles.bind(false))
 	panel_controles.cerrado.connect(_al_cerrar_controles)
+	menu_niveles.visible = false
 	menu.enfocar()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if menu_niveles.visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_mostrar_niveles(false)
 
 
 func _process(delta: float) -> void:
@@ -27,9 +39,17 @@ func _process(delta: float) -> void:
 		capa.region_rect.position.x = roundf(_desplazamiento * par[1])
 
 
-func _jugar() -> void:
-	EstadoJuego.nueva_partida()
-	Transicion.cambiar_escena(EstadoJuego.ESCENA_NIVEL)
+func _jugar(nivel: int) -> void:
+	if Transicion.ocupado:
+		return
+	EstadoJuego.nueva_partida(nivel)
+	Transicion.cambiar_escena(EstadoJuego.ruta_nivel_actual())
+
+
+func _mostrar_niveles(mostrar: bool) -> void:
+	menu.visible = not mostrar
+	menu_niveles.visible = mostrar
+	(menu_niveles if mostrar else menu).enfocar()
 
 
 func _mostrar_controles() -> void:
